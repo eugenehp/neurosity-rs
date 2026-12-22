@@ -53,8 +53,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let info = client.get_info().unwrap_or_default();
 
     // ── TUI state ─────────────────────────────────────────────────────────────
-    let mut focus    = FocusScore  { probability: 0.0 };
-    let mut calm     = CalmScore   { probability: 0.0 };
+    let mut focus    = FocusScore::default();
+    let mut calm     = CalmScore::default();
     let mut status   = DeviceStatus::default();
     let mut bands    = BandPowers::default();
     let mut last_upd = String::from("—");

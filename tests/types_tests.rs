@@ -136,10 +136,10 @@ use neurosity::types::*;
 // ── SignalQuality ─────────────────────────────────────────────────────────────
 
 #[test] fn test_signal_quality_deserialize() {
-    let json = r#"{"CP3":0.9,"C3":0.85,"F5":0.7}"#;
+    let json = r#"{"CP3":{"standardDeviation":3.5,"status":"good"},"C3":{"standardDeviation":40.0,"status":"bad"}}"#;
     let sq: SignalQuality = serde_json::from_str(json).unwrap();
-    assert!((sq.channels["CP3"] - 0.9).abs() < 1e-9);
-    assert!((sq.channels["C3"]  - 0.85).abs() < 1e-9);
+    assert!((sq.channels["CP3"].standard_deviation - 3.5).abs() < 1e-9);
+    assert_eq!(sq.channels["C3"].status, "bad");
 }
 
 // ── AccelerometerData ─────────────────────────────────────────────────────────

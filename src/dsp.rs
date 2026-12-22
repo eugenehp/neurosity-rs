@@ -131,6 +131,7 @@ mod tests {
             alpha: vec![alpha],
             beta:  vec![beta],
             gamma: vec![gamma],
+            info: Default::default(),
         }
     }
 
@@ -150,6 +151,7 @@ mod tests {
             alpha: vec![0.0, 0.0],
             beta:  vec![5.0, 5.0],
             gamma: vec![1.0, 1.0],
+            info: Default::default(),
         };
         let bp = BandPowers::from_power_by_band(&pbp);
         assert!((bp.delta - 3.0).abs() < 1e-9);

@@ -29,6 +29,7 @@
 //! | [`verify`]  | Pure-Rust SHA-256 and Firebase configuration validation |
 //! | [`sandbox`] | OS-level network sandboxing (offline / test environments) |
 //! | [`error`]   | Error types |
+//! | [`boards`]  | Notion / Crown as boards over the local OSC stream: fixed row layout, streamers, LSL |
 //! | [`prelude`] | Convenience re-exports |
 
 pub mod types;
@@ -38,12 +39,18 @@ pub mod dsp;
 pub mod verify;
 pub mod sandbox;
 pub mod error;
+pub mod boards;
+
+/// The `rlsl` the LSL outlets are built on (feature `rlsl-013`). Use it from
+/// here rather than depending on `rlsl` yourself, so both stay one version.
+#[cfg(feature = "rlsl-013")]
+pub use rlsl;
 
 /// Convenience re-exports.
 pub mod prelude {
     pub use crate::error::NeurosityError;
     pub use crate::types::*;
-    pub use crate::client::NeurosityClient;
+    pub use crate::client::{Metric, NeurosityClient};
     pub use crate::stream::{NeurosityEvent, SubscribeOptions, StreamKind, Subscription};
     pub use crate::dsp::BandPowers;
     pub use crate::verify::verify_config;
