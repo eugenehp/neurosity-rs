@@ -1,6 +1,6 @@
 [package]
 name = "neurosity"
-version = "0.0.2"
+version = "0.0.3"
 edition = "2021"
 description = "Rust client for Neurosity Crown and Notion EEG headsets: the Neurosity Cloud API, and a local board API over their OSC stream"
 keywords = ["eeg", "neurosity", "crown", "notion", "bci"]
